@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210">
+  <rect width="640" height="210" rx="18" fill="#101d2d"/>
+  <g fill="#263a50" stroke="#66829c" stroke-width="2">
+    <rect x="18" y="18" width="293" height="174" rx="12"/>
+    <rect x="329" y="18" width="293" height="174" rx="12"/>
+  </g>
+  <g fill="#f6a51b" font-family="system-ui,sans-serif" font-size="24" font-weight="700">
+    <text x="34" y="52">A</text><text x="345" y="52">B</text>
+  </g>
+  <g stroke="#8ba5bc" stroke-width="6" fill="none">
+    <path d="M35 68h255M35 167h255"/>
+    <path d="M345 68h131l66 33h66M345 167h131l66-33h66"/>
+  </g>
+  <g stroke="#f6a51b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M204 117h70m-12-10 12 10-12 10M535 117h61m-11-10 11 10-11 10"/>
+  </g>
+  <g fill="#f3f7fa">
+    <circle cx="58" cy="96" r="7"/><circle cx="96" cy="133" r="7"/><circle cx="139" cy="101" r="7"/><circle cx="168" cy="145" r="7"/>
+    <circle cx="370" cy="104" r="7"/><circle cx="383" cy="135" r="7"/><circle cx="408" cy="89" r="7"/><circle cx="419" cy="114" r="7"/><circle cx="419" cy="146" r="7"/>
+    <circle cx="443" cy="99" r="7"/><circle cx="444" cy="123" r="7"/><circle cx="452" cy="147" r="7"/><circle cx="466" cy="108" r="7"/><circle cx="468" cy="132" r="7"/>
+    <circle cx="489" cy="117" r="7"/><circle cx="506" cy="130" r="7"/><circle cx="515" cy="108" r="7"/>
+  </g>
+</svg>

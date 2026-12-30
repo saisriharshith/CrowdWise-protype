@@ -1,0 +1,142 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Telugu", sans-serif;
+  --font-display: "Manrope", "Noto Sans Telugu", sans-serif;
+  --color-ink: #101d2d;
+  --color-navy: #263a50;
+  --color-amber: #f6a51b;
+  --color-amber-hover: #ffba49;
+  --color-mist: #eaf0f4;
+  --color-canvas: #f5f8fb;
+  --color-line: #dce4ec;
+  --color-focus: #1263b0;
+  --color-copy: #18212f;
+  --color-muted: #4e6074;
+  --color-safe: #126b55;
+  --color-danger: #a8262d;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+  }
+  html {
+    scroll-padding-top: 90px;
+  }
+  :lang(te) :is(h1, h2, h3, button, p, span, a) {
+    letter-spacing: normal;
+    line-height: 1.6;
+  }
+  :is(h1, h2, h3, p, button) {
+    overflow-wrap: anywhere;
+  }
+  button,
+  a {
+    touch-action: manipulation;
+  }
+  :where(button, a, summary):focus-visible {
+    box-shadow:
+      0 0 0 3px white,
+      0 0 0 6px var(--color-focus);
+  }
+  summary {
+    cursor: pointer;
+  }
+  main:focus {
+    outline: none;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply flex items-center gap-3 text-[12px] uppercase tracking-[.15em] font-bold text-[#895008];
+  }
+  .eyebrow::before {
+    content: "";
+    @apply w-8 h-[3px] bg-amber;
+  }
+  .subhead {
+    @apply text-xl font-extrabold leading-snug tracking-[-.025em];
+  }
+  .panel {
+    @apply rounded-2xl bg-white border border-line p-5 sm:p-7;
+  }
+  .round {
+    @apply shrink-0 grid place-items-center size-11 rounded-full bg-[#fff1d8] text-[#915307];
+  }
+  .option {
+    @apply flex w-full items-center gap-3 min-h-14 p-3.5 rounded-xl border border-slate-300 text-left font-semibold text-[15px] transition-colors enabled:hover:border-[#b97102] enabled:hover:bg-orange-50;
+  }
+  .option[aria-pressed="true"] {
+    @apply bg-orange-50 border-[#b97102];
+  }
+  .option.good {
+    @apply border-safe bg-emerald-50 text-safe;
+  }
+  .option.bad {
+    @apply border-danger bg-red-50 text-danger;
+  }
+  .marker {
+    @apply absolute -translate-x-1/2 -translate-y-1/2 grid place-items-center size-11 rounded-full bg-amber text-ink border-[3px] border-white font-extrabold shadow-[0_0_0_6px_#fff4,0_3px_10px_#0006] hover:scale-110 transition-transform;
+  }
+  .marker[aria-pressed="true"] {
+    @apply bg-safe text-white;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    main > * {
+      animation: reveal 200ms ease-out;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0.92;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes flow {
+  from {
+    transform: translateY(6px);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flow-arrow {
+    animation: flow 1.6s ease-in-out alternate 3;
+  }
+}
