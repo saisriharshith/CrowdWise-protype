@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState, useRef, useEffect } from "react";
 import { words as w } from "./content";
-import { Icon, nav, navIcons, pages, wrap, getPage, initial, top, secondary, type Context, type Translate, type Page } from "./ui";
+import { Icon, nav, navIcons, pages, wrap, getRoute, initial, top, secondary, type Context, type Translate, type Page, type Route } from "./ui";
 import Home from "./Home";
 import Learning from "./Learning";
 import Games from "./Games";
@@ -42,14 +42,14 @@ const Simulation = lazy(() =>
 function App() {
   const [language, setLanguage] = useState(0);
   const t: Translate = (value) => value[language];
-  const [page, setPage] = useState<Page>(getPage);
+  const [page, setPage] = useState<Route>(getRoute);
   const [menu, setMenu] = useState(false);
   const [progress, setProgress] = useState(initial);
   const [start, setStart] = useState<number>();
   const [visit, setVisit] = useState(0);
   const main = useRef<HTMLElement>(null),
     menuButton = useRef<HTMLButtonElement>(null);
-  function go(p: Page, activity?: number) {
+  function go(p: Route, activity?: number) {
     if (location.hash !== "#" + p) history.pushState(null, "", "#" + p);
     setPage(p);
     setMenu(false);
@@ -59,7 +59,7 @@ function App() {
   }
   useEffect(() => {
     function change() {
-      setPage(getPage());
+      setPage(getRoute());
       setStart(undefined);
       setMenu(false);
       setVisit((v) => v + 1);
@@ -209,6 +209,43 @@ function App() {
             </Suspense>
           )}
           {page === "dashboard" && <Dashboard {...context} />}
+          {page === "privacy" && (
+            <div className={`${wrap} py-10`}>
+              <section className="panel max-w-3xl space-y-4">
+                <h1 className="subhead">{t(w("Privacy Policy", "గోప్యతా విధానం"))}</h1>
+                <p className="leading-relaxed text-slate-700">
+                  {t(
+                    w(
+                      "You don't need an account to use CrowdWise. Your display name is optional, and you can use a nickname.",
+                      "CrowdWise ఉపయోగించడానికి ఖాతా అవసరం లేదు. మీ పేరు ఐచ్ఛికం, మీరు మారుపేరును కూడా ఉపయోగించవచ్చు.",
+                    ),
+                  )}
+                </p>
+                <p className="leading-relaxed text-slate-700">
+                  {t(
+                    w(
+                      "Your display name, activity answers and results stay in this browser tab so we can show your progress. CrowdWise does not send them to a server.",
+                      "మీ పురోగతిని చూపించడానికి మీ పేరు, కార్యాచరణ సమాధానాలు మరియు ఫలితాలు ఈ బ్రౌజర్ ట్యాబ్‌లోనే ఉంటాయి. CrowdWise వాటిని సర్వర్‌కు పంపదు.",
+                    ),
+                  )}
+                </p>
+                <p className="leading-relaxed text-slate-700">
+                  {t(
+                    w(
+                      "Our hosting provider may process basic technical information, such as your IP address, to deliver and protect the site.",
+                      "సైట్‌ను అందించడానికి మరియు రక్షించడానికి మా హోస్టింగ్ ప్రొవైడర్ IP చిరునామా వంటి ప్రాథమిక సాంకేతిక సమాచారాన్ని ప్రాసెస్ చేయవచ్చు.",
+                    ),
+                  )}
+                </p>
+                <div className="pt-2">
+                  <button type="button" className={secondary} onClick={() => go("home")}>
+                    <Icon name="back" size={17} />
+                    {t(nav[0])}
+                  </button>
+                </div>
+              </section>
+            </div>
+          )}
         </div>
       </main>
       <footer className="bg-ink text-slate-300 text-sm border-t border-slate-700">
@@ -224,18 +261,25 @@ function App() {
             <button className="block min-h-11 hover:text-white" onClick={() => go("dashboard")}>
               {t(nav[4])}
             </button>
+            <div className="mt-4 leading-relaxed">
+              <h2 className="font-bold text-white mb-1">
+                {t(w("About Us", "మా గురించి"))}
+              </h2>
+              <h3 className="font-semibold text-amber mb-1.5">
+                {t(w("Garuda Drishti", "గరుడ దృష్టి"))}
+              </h3>
+              <p>
+                {t(
+                  w(
+                    "We are Garuda Drishti, a team dedicated to raising awareness about crowd crush incidents through our symposium, “Before the Crowd Turns Deadly.” Our initiative focuses on educating the public about early warning signs, preventive measures, medical consequences and emergency preparedness through interactive, engaging and practical learning experiences.",
+                    "మేము గరుడ దృష్టి, “Before the Crowd Turns Deadly” అనే మా సింపోజియం ద్వారా జనసందోహ తొక్కిసలాట ఘటనలపై అవగాహన పెంచడానికి అంకితమైన బృందం. ఇంటరాక్టివ్, ఆకర్షణీయమైన మరియు ఆచరణాత్మక అభ్యాస అనుభవాల ద్వారా ముందస్తు హెచ్చరిక సంకేతాలు, నివారణ చర్యలు, వైద్య పరిణామాలు మరియు అత్యవసర సంసిద్ధతపై ప్రజలకు అవగాహన కల్పించడమే మా లక్ష్యం.",
+                  ),
+                )}
+              </p>
+            </div>
           </div>
           <div className="leading-relaxed">
             <h2 className="font-bold text-white mb-2">
-              {t(w("About CrowdWise", "CrowdWise గురించి"))}
-            </h2>
-            {t(
-              w(
-                "Visual lessons and interactive practice for anyone attending a busy event.",
-                "రద్దీ కార్యక్రమాలకు హాజరయ్యే అందరికీ దృశ్య పాఠాలు, సాధన.",
-              ),
-            )}
-            <h2 className="font-bold text-white mb-2 mt-4">
               {t(w("Safety disclaimer", "భద్రతా ప్రకటన"))}
             </h2>
             {t(
@@ -253,13 +297,31 @@ function App() {
                 "ప్రాంగణ ప్రశ్నలకు నిర్వాహకులను సంప్రదించండి. CrowdWise సహాయం పంపలేదు.",
               ),
             )}
-            <h2 className="font-bold text-white mt-4 mb-2">{t(w("Privacy", "గోప్యత"))}</h2>
-            {t(
-              w(
-                "Your name and results are cleared when this preview reloads.",
-                "రీలోడ్ చేస్తే పేరు, ఫలితాలు తొలగిపోతాయి.",
-              ),
-            )}
+            <h2 className="font-bold text-white mt-4 mb-2">{t(w("CrowdWise Privacy", "CrowdWise గోప్యత"))}</h2>
+            <p>
+              {t(
+                w(
+                  "Your privacy matters to us. No account is needed, and your display name, answers and results stay in your browser tab. Read our ",
+                  "మీ గోప్యత మాకు ముఖ్యం. ఖాతా అవసరం లేదు, మీ పేరు, సమాధానాలు మరియు ఫలితాలు మీ బ్రౌజర్ ట్యాబ్‌లోనే ఉంటాయి. ఏ సమాచారం ఉపయోగించబడుతుందో మరియు ఎలా నిర్వహించబడుతుందో తెలుసుకోవడానికి మా ",
+                ),
+              )}
+              <a
+                href="#privacy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  go("privacy");
+                }}
+                className="underline hover:text-white"
+              >
+                {t(w("Privacy Policy", "గోప్యతా విధానం"))}
+              </a>
+              {t(
+                w(
+                  " to learn what information is involved and how it is handled.",
+                  " చదవండి.",
+                ),
+              )}
+            </p>
           </div>
         </div>
       </footer>

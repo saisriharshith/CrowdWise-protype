@@ -58,7 +58,9 @@ const nav = [
   w("Profile", "ప్రొఫైల్"),
 ];
 export const navIcons = ["home", "book", "game", "layers", "profile"] as const;
+type Route = Page | "privacy";
 const getPage = (): Page => pages.find((p) => `#${p}` === window.location.hash) ?? "home";
+const getRoute = (): Route => (window.location.hash === "#privacy" ? "privacy" : getPage());
 const wrap = "mx-auto w-full max-w-[1328px] px-5 sm:px-9 lg:px-12";
 const card = "rounded-2xl border border-line bg-white shadow-[0_3px_10px_#101c2c04]";
 const button =
@@ -98,6 +100,7 @@ export {
   pages,
   nav,
   getPage,
+  getRoute,
   wrap,
   card,
   button,
@@ -109,7 +112,7 @@ export {
   percent,
   ProgressBar,
 };
-export type { Page, IconName, Progress, Translate, Repeat };
+export type { Page, Route, IconName, Progress, Translate, Repeat };
 export function top() {
   document.querySelector("main")?.focus({ preventScroll: true });
   window.scrollTo(0, 0);

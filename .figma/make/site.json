@@ -1,5 +1,6 @@
 {
-  "description": "An interactive crowd-safety learning platform for students and eventgoers, teaching danger signs and safer responses through lessons, quizzes, games, and simulations.",
+  "title": "CrowdWise | Learn Crowd Safety",
+  "description": "An interactive crowd-safety learning platform for students.",
   "robots": {
     "index": false
   },
